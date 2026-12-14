@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Information Systems Foundations: GMs, FMs, and IS Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f5f7; --surface-2:#eceef1; --ink:#1d1f24; --muted:#5b6470;
+  --line:#d9dce1; --maroon:#8c1d2c; --maroon-soft:#f6e9eb; --on-maroon:#ffffff;
+  --seg1:#8c1d2c; --seg2:#a8394a; --seg3:#5b6470; --seg4:#7b8591; --seg5:#b98a3e; --seg6:#9a6f2c;
+  --ok:#2f6b4f;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171b; --surface:#1f2126; --surface-2:#272a30; --ink:#eceef1; --muted:#a3aab4;
+    --line:#353840; --maroon:#e0788a; --maroon-soft:#3a1e24; --on-maroon:#16171b;
+    --seg1:#c94a5e; --seg2:#e0788a; --seg3:#7f8996; --seg4:#a3aab4; --seg5:#d1a85c; --seg6:#b88d45;
+    --ok:#6fbf95; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16171b; --surface:#1f2126; --surface-2:#272a30; --ink:#eceef1; --muted:#a3aab4;
+  --line:#353840; --maroon:#e0788a; --maroon-soft:#3a1e24; --on-maroon:#16171b;
+  --seg1:#c94a5e; --seg2:#e0788a; --seg3:#7f8996; --seg4:#a3aab4; --seg5:#d1a85c; --seg6:#b88d45;
+  --ok:#6fbf95; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--maroon)}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:1rem;height:56px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav .course{font-weight:700;color:var(--maroon);white-space:nowrap;font-size:.9rem}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap;padding:.25rem 0}
+.nav a.l:hover{color:var(--ink)}
+.nav .prog{margin-left:auto;white-space:nowrap;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.nav .prog .bar{width:72px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.nav .prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+
+/* hero */
+header.hero{padding:3.5rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.kicker{color:var(--maroon);font-weight:600;font-size:.95rem;margin:0 0 .75rem}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:16ch;letter-spacing:-.01em}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:1.25rem 0 2rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--bg);padding:1rem 1.1rem}
+.facts dt{font-size:.82rem;color:var(--muted);margin-bottom:.2rem}
+.facts dd{margin:0;font-weight:600}
+
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin-bottom:.6rem}
+section > .wrap > p.intro{color:var(--muted);max-width:62ch;margin:0 0 1.75rem}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.rule{border-left:3px solid var(--maroon);padding:.2rem 0 .2rem 1rem}
+.rule h3{font-family:"Public Sans",system-ui,sans-serif;font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.rule ul{margin:0;padding-left:1.1rem;color:var(--ink)}
+.rule li{margin:.2rem 0}
+.honesty{margin-top:2rem;background:var(--maroon-soft);border-radius:10px;padding:1.25rem 1.4rem}
+.honesty strong{color:var(--maroon)}
+code,.file{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:var(--surface);padding:.1em .4em;border-radius:4px;word-break:break-all}
+
+/* issues tabs */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+.panel{background:var(--surface);border-radius:12px;padding:1.6rem 1.6rem 1.4rem}
+.panel[hidden]{display:none}
+.panel h3{font-size:1.5rem;margin-bottom:.75rem}
+.panel .ctx{max-width:65ch}
+.panel .task{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);max-width:65ch}
+.args{display:grid;gap:.75rem;margin:1rem 0 0}
+.arg{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.arg b{color:var(--maroon)}
+
+/* points bar */
+.pts{margin:0 0 2rem}
+.pts .bar{display:flex;height:56px;border-radius:10px;overflow:hidden;gap:2px}
+.pts button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem;transition:filter .2s,transform .2s}
+.pts button:hover,.pts button:focus-visible{filter:brightness(1.12)}
+.pts button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.pts .legend{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+
+/* components */
+.comp{border:1px solid var(--line);border-radius:12px;margin-bottom:.9rem;background:var(--bg);overflow:hidden}
+.comp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding:1.1rem 1.25rem}
+.comp summary::-webkit-details-marker{display:none}
+.comp .n{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.2rem;color:#fff}
+.comp .t{font-weight:700;font-size:1.05rem}
+.comp .t small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.comp .p{font-weight:700;white-space:nowrap}
+.comp .p::after{content:"";display:inline-block;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);margin-left:.9rem;transition:transform .2s}
+.comp[open] .p::after{transform:rotate(-135deg) translateY(-1px)}
+.comp .body{padding:0 1.25rem 1.4rem 4.45rem;max-width:calc(65ch + 4.45rem)}
+.comp .body ul{padding-left:1.1rem;margin:.4rem 0}
+.comp .body li{margin:.25rem 0}
+.comp .ex{background:var(--surface);border-radius:8px;padding:.85rem 1rem;margin:.9rem 0 0;font-size:.95rem}
+.comp .ex b{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+.comp.flash{box-shadow:0 0 0 3px var(--maroon)}
+@media (max-width:600px){.comp .body{padding-left:1.25rem}}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.9rem 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid var(--line)}
+th{background:var(--surface);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.vt{min-width:760px}
+
+/* rubric */
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:1.5rem}
+.band{border-radius:10px;padding:1rem 1.1rem;background:var(--surface)}
+.band .r{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;font-weight:600}
+.band .g{font-size:.85rem;color:var(--muted);margin-bottom:.35rem}
+.band p{margin:0;font-size:.92rem}
+.band.top{background:var(--maroon-soft)}
+.band.top .r{color:var(--maroon)}
+
+/* mistakes */
+.mist{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mist div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.5rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+.mist div:last-child{border-bottom:0}
+.mist div:nth-child(odd){background:var(--surface)}
+.mist b{font-weight:600}
+.mist span{color:var(--muted)}
+@media (max-width:600px){.mist div{grid-template-columns:1fr;gap:.25rem}}
+
+/* checklist */
+.check{display:grid;gap:.5rem;max-width:720px}
+.check label{display:flex;gap:.85rem;align-items:flex-start;padding:.75rem 1rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.check input{appearance:none;flex:none;width:1.3rem;height:1.3rem;margin:.1rem 0 0;border:2px solid var(--muted);border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked::after{content:"";width:.35rem;height:.65rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check label:has(input:checked){background:var(--surface);border-color:transparent}
+.check label:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.check .sub{margin-left:2.15rem}
+.checkhead{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.checkhead .count{font-weight:700}
+.btn{font:inherit;font-weight:600;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--muted)}
+.done-msg{color:var(--ok);font-weight:600}
+
+/* tips & resources */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.two h3{font-size:1.3rem;margin-bottom:.6rem}
+.two ul{padding-left:1.1rem;margin:0}
+.two li{margin:.35rem 0}
+.do{display:grid;gap:.6rem;margin-top:.5rem}
+.do div{font-size:.95rem;padding:.7rem .9rem;border-radius:8px;background:var(--surface)}
+.do s{color:var(--muted)}
+
+footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+@media print{.nav,.btn{display:none}.comp .body{display:block}details>*{display:block}}
+
+.muted{color:var(--muted)}
+.video{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 2rem;max-width:760px;background:var(--surface)}
+.vhead,.vfoot{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem}
+.vt-title{font-weight:700}.vt-dur{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.vframe{aspect-ratio:608/402;background:#000}
+.vframe iframe{width:100%;height:100%;border:0;display:block}
+.btn.on{color:var(--ok);border-color:var(--ok)}
+.btn.primary{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:2rem}
+.role{border-radius:12px;padding:1.3rem 1.4rem;background:var(--surface);position:relative}
+.role.gm{background:var(--maroon-soft)}
+.role h3{font-size:1.4rem;margin:.4rem 0 .5rem}
+.role p{margin:.3rem 0}
+.tag{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.06em;padding:.15rem .55rem;border-radius:999px;background:var(--maroon);color:var(--on-maroon)}
+.role.fm .tag{background:var(--seg5);color:#fff}
+.activity{border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.4rem}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.ahead h3{font-size:1.3rem}
+.score{font-weight:700;color:var(--maroon);white-space:nowrap}
+.fb{font-weight:600;color:var(--ok)}
+.sortlist,.matchlist{display:grid;gap:.5rem;margin-top:1rem}
+.srow,.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;align-items:center;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;transition:border-color .2s,background .2s}
+.srow .swhy{grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+.srow .swhy:empty{display:none}
+.srow.ok,.mrow.ok{border-color:var(--ok)}
+.srow.no,.mrow.no{border-color:var(--maroon);background:var(--maroon-soft)}
+.sbtns{display:flex;gap:.35rem;flex-wrap:wrap}
+.sbtns button,.opts button{font:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+.sbtns button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+@media (max-width:640px){.srow,.mrow{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:1rem}
+.tilebtn{font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;text-align:left;padding:.9rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.tilebtn:hover{border-color:var(--muted)}
+.tilebtn[aria-selected="true"]{background:var(--maroon-soft);border-color:var(--maroon);color:var(--maroon)}
+.tilebtn .ic,.node .ic{font-size:1.4rem}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+@media (max-width:720px){.hub{grid-template-columns:1fr}}
+.ring{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;padding:.5rem}
+.node{font:inherit;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:1rem .6rem;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s,background .2s;position:relative;z-index:1}
+.node b{font-size:1.05rem}.node small{color:var(--muted)}
+.node:hover{transform:translateY(-2px)}
+.node[aria-pressed="true"]{border-color:var(--maroon);background:var(--maroon-soft)}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.5rem;z-index:2;border:2px dashed var(--muted)}
+.core small{font-size:.72rem;color:var(--muted);font-weight:600}
+.ring::before,.ring::after{content:"";position:absolute;background:var(--line);z-index:0}
+.ring::before{left:50%;top:10%;bottom:10%;width:2px}
+.ring::after{top:50%;left:10%;right:10%;height:2px}
+.detail{background:var(--surface);border-radius:12px;padding:1.4rem 1.5rem;min-height:220px}
+.detail h3{font-size:1.5rem;margin-bottom:.6rem}
+.detail dl{margin:0}.detail dt{font-size:.82rem;color:var(--muted);font-weight:600;margin-top:.6rem}.detail dd{margin:.1rem 0 0}
+.glue{border-left:3px solid var(--maroon);padding-left:1rem}
+.glue p{margin:.4rem 0}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.stcol{display:grid;gap:.75rem;align-content:start}
+.sthead{font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon)}
+.stcard{background:var(--surface);border-radius:10px;padding:1rem 1.1rem}
+.stcard h4{font-family:"Newsreader",Georgia,serif;font-size:1.2rem;margin:0 0 .3rem}
+.stcard p{margin:0}
+.q{border:0;padding:0;margin:1.2rem 0 0}
+.q legend{font-weight:600;display:flex;gap:.6rem;align-items:baseline;padding:0;margin-bottom:.6rem}
+.qn{font-family:"Newsreader",Georgia,serif;color:var(--maroon);font-size:1.15rem}
+.opts{display:flex;flex-wrap:wrap;gap:.45rem}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.no{background:var(--maroon-soft);border-color:var(--maroon);color:var(--maroon)}
+.opts button:disabled{cursor:default}
+.opts button:disabled:not(.ok):not(.no){opacity:.55}
+.qexp{margin:.5rem 0 0;font-size:.93rem}
+.qexp b{color:var(--maroon)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Module sections">
+  <div class="wrap">
+    <span class="course">Session 1 Module</span>
+    <a class="l" href="#managers">GMs &amp; FMs</a>
+    <a class="l" href="#why">Why IS</a>
+    <a class="l" href="#components">Components</a>
+    <a class="l" href="#case">Case</a>
+    <a class="l" href="#check">Check</a>
+    <span class="prog" aria-live="polite"><span class="bar"><i id="navbar"></i></span><span id="navcount">0 of 5</span></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Session 1, Information Systems Foundations</p>
+    <h1>What information systems are, and who they serve</h1>
+    <p class="lede">Meet the managers who depend on information systems, see why IS matters to them, and take apart a system to find its components. Five activities track your progress as you go.</p>
+    <dl class="facts">
+      <div><dt>Videos</dt><dd>2, about 10 minutes</dd></div>
+      <div><dt>Activities</dt><dd>Sort, explore, match, check</dd></div>
+      <div><dt>Readings</dt><dd>Piccoli &amp; Pigni (2022), Ch. 1–3</dd></div>
+      <div><dt>Leads into</dt><dd>Initial Paper, due Jan 17</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+<section id="managers">
+  <div class="wrap">
+    <h2>Who are general managers and functional managers?</h2>
+    <p class="intro">Information systems exist to serve the people who run the organization. Start with who those people are.</p>
+
+    <div class="video">
+      <div class="vhead"><span class="vt-title">IS: GMs &amp; FMs</span><span class="vt-dur">05:47</span></div>
+      <div class="vframe"><iframe class="lti-embed" title="IS - GM's &amp; FM's (05:47)" src="https://redlands.instructure.com/courses/19229/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2F2296201-2.kaf.kaltura.com%2Fbrowseandembed%2Findex%2Fmedia%2Fentryid%2F1_x1bip2o3%2FshowDescription%2Ffalse%2FshowTitle%2Ffalse%2FshowTags%2Ffalse%2FshowDuration%2Ffalse%2FshowOwner%2Ffalse%2FshowUploadDate%2Ffalse%2FplayerSize%2F608x402%2FplayerSkin%2F48842853%2F" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *"></iframe></div>
+      <div class="vfoot"><button class="btn watch" type="button" data-k="v1" aria-pressed="false">Mark as watched</button></div>
+    </div>
+
+    <div class="duo">
+      <div class="role gm">
+        <span class="tag">GM</span>
+        <h3>General managers</h3>
+        <p>Executives responsible for overall organizational performance, strategic planning, and coordinating multiple departments or business units.</p>
+        <p class="muted">Think: owner, CEO, COO, division or regional head, executive director.</p>
+      </div>
+      <div class="role fm">
+        <span class="tag">FM</span>
+        <h3>Functional managers</h3>
+        <p>Specialists who oversee specific business functions such as marketing, finance, operations, HR, or IT departments.</p>
+        <p class="muted">Think: marketing director, controller, HR manager, IT director, warehouse manager.</p>
+      </div>
+    </div>
+
+    <div class="activity" id="sort">
+      <div class="ahead"><h3>Activity 1: Sort the roles</h3><span class="score" id="sortscore">0 of 6</span></div>
+      <p class="muted">Is each role a general manager or a functional manager? Pick one for each.</p>
+      <div class="sortlist" id="sortlist"></div>
+      <p class="fb" id="sortfb" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why IS is important for managers</h2>
+    <p class="intro">Six reasons managers can’t do without information systems. Select a reason to see how a GM and an FM each experience it.</p>
+
+    <div class="video">
+      <div class="vhead"><span class="vt-title">How IS Empower GM/FM</span><span class="vt-dur">04:19</span></div>
+      <div class="vframe"><iframe class="lti-embed" title="How IS Empower GM/FM (04:19)" src="https://redlands.instructure.com/courses/19229/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2F2296201-2.kaf.kaltura.com%2Fbrowseandembed%2Findex%2Fmedia%2Fentryid%2F1_bd1ot2e0%2FshowDescription%2Ffalse%2FshowTitle%2Ffalse%2FshowTags%2Ffalse%2FshowDuration%2Ffalse%2FshowOwner%2Ffalse%2FshowUploadDate%2Ffalse%2FplayerSize%2F608x402%2FplayerSkin%2F48842853%2F" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *"></iframe></div>
+      <div class="vfoot"><button class="btn watch" type="button" data-k="v2" aria-pressed="false">Mark as watched</button></div>
+    </div>
+
+    <div class="tiles" role="tablist" aria-label="Why IS matters" id="tiles"></div>
+    <div class="panel" id="tilepanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <h2>The components of an information system</h2>
+    <p class="intro">There are two common ways to take an information system apart. The building-blocks view shows what a system is made of. The sociotechnical view from Piccoli &amp; Pigni Chapter 2 shows how it fits the organization, and it’s the one your Initial Paper uses.</p>
+
+    <div class="tabs" role="tablist" aria-label="Component views">
+      <button class="tab" role="tab" id="vt1" aria-controls="vp1" aria-selected="true">Building blocks</button>
+      <button class="tab" role="tab" id="vt2" aria-controls="vp2" aria-selected="false" tabindex="-1">Sociotechnical view (Ch. 2)</button>
+    </div>
+
+    <div role="tabpanel" id="vp1" aria-labelledby="vt1">
+      <p class="muted" style="margin-top:0">Every information system has four fundamental components that work together, connected by networks and governed by procedures. Select a component.</p>
+      <div class="hub">
+        <div class="ring" id="ring"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+      <div class="two" style="margin-top:2rem">
+        <div class="glue">
+          <h3>🌐 Networks: the information highway</h3>
+          <p>Networks connect the four components and enable:</p>
+          <ul>
+            <li><strong>Hardware connection:</strong> linking computers, servers, and devices</li>
+            <li><strong>Software application sharing:</strong> accessing programs across the network</li>
+            <li><strong>Data transmission:</strong> moving information between locations</li>
+            <li><strong>User interaction:</strong> enabling collaboration and communication</li>
+          </ul>
+        </div>
+        <div class="glue">
+          <h3>📋 Procedures</h3>
+          <p>The policies, methods, and rules that govern how the information system operates, including security protocols, data governance, and user guidelines.</p>
+          <p class="muted">Without procedures, the same system gets used five different ways by five different people.</p>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="vp2" aria-labelledby="vt2" hidden>
+      <p class="muted" style="margin-top:0">Piccoli &amp; Pigni treat an information system as a sociotechnical system: two technical and two social components that must work together. Change one, and the others have to adjust.</p>
+      <div class="st">
+        <div class="stcol"><div class="sthead">Technical</div>
+          <div class="stcard"><h4>Information technology</h4><p>Hardware, software, and telecommunications. Necessary, but never the whole system.</p></div>
+          <div class="stcard"><h4>Process</h4><p>The series of steps people follow to complete a business activity, such as taking an order or onboarding a volunteer.</p></div>
+        </div>
+        <div class="stcol"><div class="sthead">Social</div>
+          <div class="stcard"><h4>People</h4><p>The individuals and groups who use, design, and manage the system, with their skills, attitudes, and habits.</p></div>
+          <div class="stcard"><h4>Structure</h4><p>How the organization is designed: reporting lines, decision rights, incentives, and relationships.</p></div>
+        </div>
+      </div>
+      <div class="honesty" style="margin-top:1.5rem"><strong>Systemic effects.</strong> A new scheduling app (IT) changes how shifts are swapped (process), which can remove a supervisor’s approval role (structure) and ask staff to take more ownership (people). Most failed IS projects changed the technology and ignored the rest. <a href="#" data-paper>This is Component 4 of your Initial Paper.</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="case">
+  <div class="wrap">
+    <h2>Case study: an e-commerce system</h2>
+    <p class="intro">An online retailer’s e-commerce platform has parts from every building block. Assign each part to its component, then check your work.</p>
+    <div class="activity">
+      <div class="ahead"><h3>Activity 2: Match the parts</h3><span class="score" id="matchscore">0 of 10 placed</span></div>
+      <div class="matchlist" id="matchlist"></div>
+      <div class="checkhead" style="margin:1rem 0 0">
+        <button class="btn primary" id="matchcheck" type="button">Check my answers</button>
+        <button class="btn" id="matchreset" type="button">Start over</button>
+        <span class="fb" id="matchfb" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <h2>Knowledge check</h2>
+    <p class="intro">Five questions. You get feedback as you answer, and you can retake it anytime.</p>
+    <div class="activity">
+      <div class="ahead"><h3>Activity 3: Check your understanding</h3><span class="score" id="quizscore">0 of 5</span></div>
+      <div id="quiz"></div>
+      <div class="checkhead" style="margin:1rem 0 0"><button class="btn" id="quizreset" type="button">Retake</button><span class="fb" id="quizfb" aria-live="polite"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2>Take it into your Initial Paper</h2>
+    <div class="mist">
+      <div><b>Who are the IT/IS decision makers?</b><span>Use the GM and FM roles from this module to name them by role.</span></div>
+      <div><b>Why is IS important? IT?</b><span>Pick the reasons from the six that matter most in your enterprise, and give an example of each.</span></div>
+      <div><b>What are the social and technical components?</b><span>Use the sociotechnical view: IT, process, people, and structure.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">University of Redlands School of Business and Society. Session 1 module, Professor Murray. Questions: <a href="mailto:cheyne_murray@redlands.edu">cheyne_murray@redlands.edu</a></div>
+</footer>
+
+<script>
+(function(){
+  const KEY='is-s1-module-progress';
+  let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  const TASKS=['v1','v2','sort','match','quiz'];
+  function progress(){
+    const n=TASKS.filter(k=>st[k]).length;
+    document.getElementById('navcount').textContent=n+' of '+TASKS.length;
+    document.getElementById('navbar').style.width=(n/TASKS.length*100)+'%';
+    save();
+  }
+
+  // Videos
+  document.querySelectorAll('.watch').forEach(b=>{
+    function paint(){const on=!!st[b.dataset.k];b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Watched':'Mark as watched';b.classList.toggle('on',on);}
+    b.addEventListener('click',()=>{st[b.dataset.k]=!st[b.dataset.k];paint();progress();});
+    paint();
+  });
+
+  // Activity 1: sort
+  const roles=[
+    ['Owner of a three-location coffee shop','GM','The owner answers for the whole business, every function included.'],
+    ['Marketing director','FM','Oversees one function: marketing.'],
+    ['Regional VP responsible for profit at five hotels','GM','Responsible for overall performance across multiple units.'],
+    ['Payroll manager','FM','Oversees one specialized function within finance and HR.'],
+    ['Executive director of a nonprofit','GM','Leads the whole organization and coordinates all of its programs.'],
+    ['IT director','FM','IT is a business function, so its leader is a functional manager.']
+  ];
+  const sl=document.getElementById('sortlist');
+  st.sortAns=st.sortAns||{};
+  roles.forEach((r,i)=>{
+    const row=document.createElement('div');row.className='srow';
+    row.innerHTML='<span class="sname">'+r[0]+'</span><span class="sbtns"><button type="button" data-v="GM">GM</button><button type="button" data-v="FM">FM</button></span><span class="swhy"></span>';
+    row.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.sortAns[i]=b.dataset.v;paintSort();}));
+    sl.appendChild(row);
+  });
+  function paintSort(){
+    let right=0,answered=0;
+    [...sl.children].forEach((row,i)=>{
+      const a=st.sortAns[i];
+      row.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===a);});
+      row.classList.remove('ok','no');
+      const w=row.querySelector('.swhy');w.textContent='';
+      if(a){answered++;const ok=a===roles[i][1];if(ok)right++;row.classList.add(ok?'ok':'no');
+        w.textContent=(ok?'Correct. ':'Not quite: '+roles[i][1]+'. ')+roles[i][2];}
+    });
+    document.getElementById('sortscore').textContent=right+' of '+roles.length;
+    st.sort=right===roles.length;
+    document.getElementById('sortfb').textContent=st.sort?'All six sorted correctly.':(answered===roles.length?'Fix the ones marked in red to finish.':'');
+    progress();
+  }
+  paintSort();
+
+  // Why IS tiles
+  const why=[
+    ['📈','Decision making','Provides accurate, timely information for strategic decisions.','Compares margins across every location each week and decides where to invest.','The controller closes the books in days, not weeks, because transactions are already in the system.'],
+    ['🏆','Competitive advantage','Enables innovation and differentiation.','Launches online ordering before competitors and wins customers who value convenience.','Marketing uses purchase history to send offers customers actually want.'],
+    ['⚙️','Efficiency','Automates processes and reduces operational costs.','Retires three overlapping systems and cuts license and support costs.','Operations sets automatic reorder points so staff stop counting shelves by hand.'],
+    ['💬','Communication','Facilitates collaboration across departments.','One shared dashboard gets every department head looking at the same numbers.','HR runs onboarding as a workflow that IT, facilities, and the hiring manager all see.'],
+    ['🤝','Customer service','Improves customer experience and satisfaction.','Tracks satisfaction across units and spots the location that is slipping.','The service team sees a customer’s full history before picking up the phone.'],
+    ['🛡️','Risk management','Provides tools for monitoring and controlling risks.','Monitors compliance and security posture across the organization.','Finance gets automatic alerts on unusual transactions.']
+  ];
+  const tiles=document.getElementById('tiles'),tp=document.getElementById('tilepanel');
+  why.forEach((w,i)=>{
+    const b=document.createElement('button');b.className='tilebtn';b.type='button';b.setAttribute('role','tab');
+    b.innerHTML='<span class="ic">'+w[0]+'</span><span>'+w[1]+'</span>';
+    b.addEventListener('click',()=>showTile(i));
+    tiles.appendChild(b);
+  });
+  function showTile(i){
+    [...tiles.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    const w=why[i];
+    tp.innerHTML='<h3>'+w[0]+' '+w[1]+'</h3><p class="ctx">'+w[2]+'</p><div class="args"><div class="arg"><b>As a GM:</b> '+w[3]+'</div><div class="arg"><b>As an FM:</b> '+w[4]+'</div></div>';
+  }
+  showTile(0);
+
+  // View tabs
+  const vtabs=[...document.querySelectorAll('#components .tab')];
+  function vsel(t,f){vtabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(f)t.focus();}
+  vtabs.forEach((t,i)=>{t.addEventListener('click',()=>vsel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vsel(vtabs[(i+1)%2],true);}});});
+  document.querySelectorAll('[data-paper]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.open('https://cheynemurray-sbs.github.io/initialpaper/#c4','_blank','noopener');}));
+
+  // Building blocks ring
+  const comps=[
+    ['🖥️','Hardware','Foundation','The physical components of the system','Servers, computers, mobile devices, storage systems, networking equipment','Provides the physical infrastructure for processing and storing data'],
+    ['💿','Software','Instructions','Programs and applications that run on hardware','Operating systems, databases, enterprise applications, mobile apps','Provides the instructions for how data should be processed'],
+    ['📊','Data','Raw material','Raw facts and figures that are processed into information','Customer records, financial transactions, inventory levels, sales data','The fundamental resource that gets transformed into useful information'],
+    ['👥','People','Powerhouse','Users, IT professionals, and stakeholders who interact with the system','End users, system administrators, analysts, managers','Design, maintain, and use the system to achieve business objectives']
+  ];
+  const ring=document.getElementById('ring'),det=document.getElementById('detail');
+  comps.forEach((c,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='node n'+i;
+    b.innerHTML='<span class="ic">'+c[0]+'</span><b>'+c[1]+'</b><small>'+c[2]+'</small>';
+    b.addEventListener('click',()=>showComp(i));ring.appendChild(b);
+  });
+  const core=document.createElement('div');core.className='core';core.innerHTML='🌐<small>Networks</small>';ring.appendChild(core);
+  function showComp(i){
+    [...ring.querySelectorAll('.node')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+    const c=comps[i];
+    det.innerHTML='<p class="kicker" style="margin:0 0 .3rem">'+c[2]+'</p><h3>'+c[0]+' '+c[1]+'</h3><dl><dt>Definition</dt><dd>'+c[3]+'</dd><dt>Examples</dt><dd>'+c[4]+'</dd><dt>Role</dt><dd>'+c[5]+'</dd></dl>';
+  }
+  showComp(0);
+
+  // Activity 2: match
+  const CATS=['Hardware','Software','Data','People','Networks'];
+  const parts=[
+    ['Web servers','Hardware'],['Payment processing systems','Hardware'],['E-commerce platform','Software'],
+    ['Inventory management','Software'],['CRM system','Software'],['Product catalog','Data'],
+    ['Customer profiles and order history','Data'],['Customer service reps','People'],['Web developers','People'],
+    ['Secure payment networks','Networks']
+  ];
+  const ml=document.getElementById('matchlist');
+  st.matchAns=st.matchAns||{};
+  let checked=false;
+  parts.forEach((p,i)=>{
+    const row=document.createElement('div');row.className='mrow';
+    row.innerHTML='<span class="sname">'+p[0]+'</span><span class="sbtns">'+CATS.map(c=>'<button type="button" data-v="'+c+'">'+c+'</button>').join('')+'</span>';
+    row.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{st.matchAns[i]=b.dataset.v;checked=false;paintMatch();}));
+    ml.appendChild(row);
+  });
+  function paintMatch(){
+    let placed=0,right=0;
+    [...ml.children].forEach((row,i)=>{
+      const a=st.matchAns[i];if(a)placed++;if(a===parts[i][1])right++;
+      row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===a));
+      row.classList.remove('ok','no');
+      if(checked&&a)row.classList.add(a===parts[i][1]?'ok':'no');
+    });
+    document.getElementById('matchscore').textContent=checked?(right+' of '+parts.length+' correct'):(placed+' of '+parts.length+' placed');
+    const fb=document.getElementById('matchfb');
+    if(checked){
+      if(right===parts.length){fb.textContent='All ten correct.';st.match=true;}
+      else fb.textContent=placed<parts.length?'Place every part, then check again.':'Change the ones marked in red and check again.';
+    }else fb.textContent='';
+    progress();
+  }
+  document.getElementById('matchcheck').addEventListener('click',()=>{checked=true;paintMatch();});
+  document.getElementById('matchreset').addEventListener('click',()=>{st.matchAns={};st.match=false;checked=false;paintMatch();});
+  paintMatch();
+
+  // Activity 3: quiz
+  const Q=[
+    ['A regional vice president responsible for operations and profit at five hotels is a…',['General manager','Functional manager','IT professional'],0,'They’re accountable for the overall performance of several units, which makes them a general manager.'],
+    ['Which building-block component is the “raw material” that gets turned into information?',['Software','Data','Hardware','People'],1,'Data is the raw facts and figures; the system processes it into information.'],
+    ['Password rules, data governance, and user guidelines are examples of…',['Networks','Software','Procedures'],2,'Procedures are the policies, methods, and rules that govern how the system operates.'],
+    ['In Piccoli & Pigni’s sociotechnical view, which of these is NOT one of the four components?',['Process','Structure','People','Data'],3,'The four are information technology, people, process, and structure. Data matters, but it isn’t one of the four in this view.'],
+    ['A sales manager reassigns leads based on today’s pipeline instead of last month’s report. Which benefit of IS is that?',['Decision making','Risk management','Communication'],0,'Timely, accurate information leads to a better decision.']
+  ];
+  const qz=document.getElementById('quiz');
+  st.quizAns=st.quizAns||{};
+  Q.forEach((q,i)=>{
+    const d=document.createElement('fieldset');d.className='q';
+    d.innerHTML='<legend><span class="qn">'+(i+1)+'</span>'+q[0]+'</legend><div class="opts">'+q[1].map((o,j)=>'<button type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><p class="qexp" aria-live="polite"></p>';
+    d.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(st.quizAns[i]!==undefined)return;st.quizAns[i]=+b.dataset.j;paintQuiz();}));
+    qz.appendChild(d);
+  });
+  function paintQuiz(){
+    let right=0,done=0;
+    [...qz.children].forEach((d,i)=>{
+      const a=st.quizAns[i],ans=a!==undefined;
+      d.querySelectorAll('button').forEach(b=>{const j=+b.dataset.j;b.disabled=ans;b.classList.remove('ok','no');
+        if(ans){if(j===Q[i][2])b.classList.add('ok');else if(j===a)b.classList.add('no');}});
+      const e=d.querySelector('.qexp');
+      if(ans){done++;const ok=a===Q[i][2];if(ok)right++;e.innerHTML='<b>'+(ok?'Correct.':'Not quite.')+'</b> '+Q[i][3];}else e.textContent='';
+    });
+    document.getElementById('quizscore').textContent=right+' of '+Q.length;
+    st.quiz=done===Q.length&&right>=4;
+    document.getElementById('quizfb').textContent=done===Q.length?(st.quiz?'Nice work. You’re ready for the Initial Paper.':'Score 4 or better to complete this activity. Review and retake.'):'';
+    progress();
+  }
+  document.getElementById('quizreset').addEventListener('click',()=>{st.quizAns={};st.quiz=false;paintQuiz();});
+  paintQuiz();
+})();
+</script>
+</body>
+</html>
